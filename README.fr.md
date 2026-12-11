@@ -2,7 +2,7 @@
 
 # XM4 Control
 
-[English](README.md) · **Français**
+[English](README.md) · **Français** · [Português (Brasil)](README.pt-BR.md)
 
 Contrôle du casque **Sony WH-1000XM4** depuis Windows, sans l'appli mobile Sony.
 
@@ -22,7 +22,7 @@ Contrôle du casque **Sony WH-1000XM4** depuis Windows, sans l'appli mobile Sony
   extinction automatique, pavé tactile, guide vocal, réduction du vent
 - Niveau de batterie dans l'icône de notification, alerte quand il passe sous 20 %, lancement au démarrage
   de Windows
-- **Français et anglais** : suit la langue d'affichage de Windows, ou se choisit dans la page Application
+- **Français, anglais et portugais brésilien** : suit la langue d'affichage de Windows, ou se choisit dans la page Application
 - Popup WinUI 3, celui de Windows 11 (Acrylic, thème clair/sombre du système), aux couleurs des modes de la
   fenêtre principale ; fenêtre principale en HTML/CSS affichée par WebView2 (thème sombre, rendu du casque)
 - Outil en ligne de commande `xm4` pour les scripts
@@ -46,8 +46,8 @@ visible, *Paramètres > Personnalisation > Barre des tâches > Autres icônes de
 - **Relancer l'exe** (menu Démarrer, double-clic) ouvre la fenêtre principale de l'appli déjà lancée.
 - Fermer la fenêtre principale libère sa mémoire ; l'appli reste dans la zone de notification.
 - `Xm4Control.exe --log` écrit les trames échangées avec le casque dans `%LOCALAPPDATA%\Xm4Control\trace.log`.
-- **Langue** : l'appli suit la langue d'affichage de Windows (français si Windows est en français, anglais sinon) ;
-  *Application > Langue* la change tout de suite.
+- **Langue** : l'appli suit la langue d'affichage de Windows (français / portugais si Windows est dans cette
+  langue, anglais sinon) ; *Application > Langue* la change tout de suite.
 
 **Ligne de commande** (`xm4.exe`, aussi dans les Releases ; dans la langue d'affichage de Windows) :
 
