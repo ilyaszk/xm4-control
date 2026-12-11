@@ -65,8 +65,11 @@ public partial class App : Application
         ViewModel.HotkeySettingChanged += ApplyHotkeySetting;
         ViewModel.LanguageChanged += () => _flyout?.Retranslate();
         ViewModel.LowBattery += level => _tray?.ShowNotification(
-            title: T("Batterie du casque faible", "Headphones battery low"),
-            message: T($"{ViewModel.DeviceName} : {Percent(level)} restants.", $"{ViewModel.DeviceName}: {Percent(level)} left."),
+            title: T("Batterie du casque faible", "Headphones battery low", "Bateria do fone baixa"),
+            message: T(
+                $"{ViewModel.DeviceName} : {Percent(level)} restants.",
+                $"{ViewModel.DeviceName}: {Percent(level)} left.",
+                $"{ViewModel.DeviceName}: {Percent(level)} restantes."),
             icon: NotificationIcon.Warning);
 
         Ui.FollowSystemThemeInMenus();
@@ -171,7 +174,8 @@ public partial class App : Application
         {
             ViewModel.HotkeyError = _hotkey.Register() ? "" : T(
                 $"{GlobalHotkey.Label} est déjà utilisé par une autre application.",
-                $"{GlobalHotkey.Label} is already used by another app.");
+                $"{GlobalHotkey.Label} is already used by another app.",
+                $"{GlobalHotkey.Label} já está em uso por outro aplicativo.");
         }
         else
         {
@@ -227,11 +231,11 @@ public partial class App : Application
                 item.IsChecked = vm.Mode == mode;
                 item.IsEnabled = vm.IsConnected;
             }
-            _mic.Text = T("Micro du casque", "Headphones mic");
+            _mic.Text = T("Micro du casque", "Headphones mic", "Microfone do fone");
             _mic.IsChecked = vm.MicEnabled;
             _mic.IsEnabled = vm.MicAvailable;
-            _settings.Text = T("Réglages…", "Settings…");
-            _quit.Text = T("Quitter", "Quit");
+            _settings.Text = T("Réglages…", "Settings…", "Configurações…");
+            _quit.Text = T("Quitter", "Quit", "Sair");
         }
     }
 }

@@ -144,7 +144,7 @@ public sealed class Xm4Client(PairedDevice device) : IDisposable
         {
         }
 
-        var lost = new IOException(Lang.T("Connexion au casque perdue.", "Lost the connection to the headphones."));
+        var lost = new IOException(Lang.T("Connexion au casque perdue.", "Lost the connection to the headphones.", "Conexão com o fone perdida."));
         _initReply.TrySetException(lost);
         Interlocked.Exchange(ref _pendingAck, null)?.TrySetException(lost);
         if (Interlocked.Exchange(ref _disposed, 1) == 0)

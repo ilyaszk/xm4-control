@@ -133,7 +133,7 @@ public sealed partial class FlyoutWindow : Window
     }
 
     private string ModeTitle(bool connected, bool noiseCancelling, bool ambient, bool wind, bool off) =>
-        !connected ? T("Déconnecté", "Disconnected")
+        !connected ? T("Déconnecté", "Disconnected", "Desconectado")
         : noiseCancelling ? Labels.Of(AmbientMode.NoiseCancelling)
         : ambient ? Labels.Of(AmbientMode.Ambient)
         : wind ? Labels.Of(AmbientMode.WindReduction)
@@ -142,10 +142,10 @@ public sealed partial class FlyoutWindow : Window
 
     private string ModeHint(bool connected, bool noiseCancelling, bool ambient, bool wind, bool off) =>
         !connected ? ViewModel.DisconnectedHint
-        : noiseCancelling ? T("Coupe les bruits autour de vous.", "Blocks out the noise around you.")
-        : ambient ? T("Laisse entrer les sons extérieurs.", "Lets outside sounds in.")
-        : wind ? T("Coupe le souffle du vent, dehors.", "Cuts out wind noise outdoors.")
-        : off ? T("Son naturel, sans traitement.", "Natural sound, no processing.")
+        : noiseCancelling ? T("Coupe les bruits autour de vous.", "Blocks out the noise around you.", "Bloqueia o ruído ao seu redor.")
+        : ambient ? T("Laisse entrer les sons extérieurs.", "Lets outside sounds in.", "Deixa entrar os sons externos.")
+        : wind ? T("Coupe le souffle du vent, dehors.", "Cuts out wind noise outdoors.", "Corta o barulho do vento ao ar livre.")
+        : off ? T("Son naturel, sans traitement.", "Natural sound, no processing.", "Som natural, sem processamento.")
         : "";
 
     private string DeviceCaps(string name) => name.ToUpperInvariant();
@@ -158,28 +158,28 @@ public sealed partial class FlyoutWindow : Window
 
     private string AmbientText(int level) => $"{level} / 20";
 
-    private string AmbientFoot(bool ambient) => ambient ? FocusOnVoiceText : T("Réglable en mode Son ambiant", "Adjustable in Ambient sound mode");
+    private string AmbientFoot(bool ambient) => ambient ? FocusOnVoiceText : T("Réglable en mode Son ambiant", "Adjustable in Ambient sound mode", "Ajustável no modo Som ambiente");
 
-    private string MicHint(bool enabled) => enabled ? T("Mains libres actif", "Hands-free on") : T("Coupé : stéréo HD", "Off: HD stereo");
+    private string MicHint(bool enabled) => enabled ? T("Mains libres actif", "Hands-free on", "Mãos livres ativo") : T("Coupé : stéréo HD", "Off: HD stereo", "Desligado: estéreo HD");
 
     // --- Textes fixes, liés une seule fois (relus par Retranslate) ---
 
-    private string HeadsetText => T("Casque Sony WH-1000XM4", "Sony WH-1000XM4 headphones");
+    private string HeadsetText => T("Casque Sony WH-1000XM4", "Sony WH-1000XM4 headphones", "Fones Sony WH-1000XM4");
     private string NoiseCancellingText => Labels.Of(AmbientMode.NoiseCancelling);
     private string AmbientSoundText => Labels.Of(AmbientMode.Ambient);
     private string WindText => Labels.Of(AmbientMode.WindReduction);
     private string OffText => Labels.Of(AmbientMode.Off);
-    private string NoiseTile => T("Bruit", "Noise");
-    private string AmbientTile => T("Ambiant", "Ambient");
-    private string WindTile => T("Vent", "Wind");
-    private string OffTile => T("Aucun", "Off");
-    private string AmbientLevelText => T("Niveau du son ambiant", "Ambient sound level");
-    private string FocusOnVoiceText => T("Voix en avant", "Focus on voice");
-    private string MicName => T("Micro du casque", "Headphones mic");
-    private string MicTile => T("Micro", "Mic");
-    private string SpeakToChatHint => T("Pause quand vous parlez", "Pauses when you talk");
-    private string EqualizerText => T("Égaliseur", "Equalizer");
-    private string OpenAppText => T("Ouvrir XM4 Control", "Open XM4 Control");
+    private string NoiseTile => T("Bruit", "Noise", "Ruído");
+    private string AmbientTile => T("Ambiant", "Ambient", "Ambiente");
+    private string WindTile => T("Vent", "Wind", "Vento");
+    private string OffTile => T("Aucun", "Off", "Desligado");
+    private string AmbientLevelText => T("Niveau du son ambiant", "Ambient sound level", "Nível do som ambiente");
+    private string FocusOnVoiceText => T("Voix en avant", "Focus on voice", "Foco na voz");
+    private string MicName => T("Micro du casque", "Headphones mic", "Microfone do fone");
+    private string MicTile => T("Micro", "Mic", "Microfone");
+    private string SpeakToChatHint => T("Pause quand vous parlez", "Pauses when you talk", "Pausa quando você fala");
+    private string EqualizerText => T("Égaliseur", "Equalizer", "Equalizador");
+    private string OpenAppText => T("Ouvrir XM4 Control", "Open XM4 Control", "Abrir XM4 Control");
 
     // Petit interrupteur dessiné dans les bascules rapides.
     private Brush TrackBrush(bool on) => on
