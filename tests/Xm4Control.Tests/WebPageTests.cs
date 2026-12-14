@@ -76,13 +76,51 @@ public class WebPageTests
         Assert.Empty(missing);
     }
 
-    private static List<string> ReadTokens() =>
-        [.. Tokens.Matches(File.ReadAllText(IndexPath())).Select(m => m.Value).Where(t => t.Trim().Length > 0)];
+    [Fact]
+    public void ScriptTexts_HaveAllThreeLanguages()
+    {
+        // T(fr, en, pt) dans app.js : un argument oublié afficherait « undefined » dans l'appli.
+        var script = File.ReadAllText(WebPath("app.js"));
+        var incomplete = new List<string>();
+        foreach (Match call in Regex.Matches(script, @"(?<![\w.$])T\("))
+        {
+            var (count, end) = CountArguments(script, call.Index + call.Length);
+            if (count != 3) incomplete.Add(script[call.Index..end]);
+        }
+        Assert.NotEmpty(Regex.Matches(script, @"(?<![\w.$])T\("));
+        Assert.Empty(incomplete);
+    }
 
-    private static string IndexPath()
+    // Arguments de premier niveau d'un appel, en sautant les chaînes ('…', "…", `…`) et les parenthèses imbriquées.
+    private static (int Count, int End) CountArguments(string code, int start)
+    {
+        var count = 1;
+        var depth = 0;
+        for (var i = start; i < code.Length; i++)
+        {
+            var c = code[i];
+            if (c is '\'' or '"' or '`')
+            {
+                for (i++; code[i] != c; i++)
+                    if (code[i] == '\\') i++;
+            }
+            else if (c is '(' or '[' or '{') depth++;
+            else if (c is ')' or ']' or '}')
+            {
+                if (depth-- == 0) return (count, i + 1);
+            }
+            else if (c == ',' && depth == 0) count++;
+        }
+        throw new InvalidOperationException("Appel T( non fermé dans app.js.");
+    }
+
+    private static List<string> ReadTokens() =>
+        [.. Tokens.Matches(File.ReadAllText(WebPath("index.html"))).Select(m => m.Value).Where(t => t.Trim().Length > 0)];
+
+    private static string WebPath(string file)
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (!File.Exists(Path.Combine(dir.FullName, "Xm4Control.slnx"))) dir = dir.Parent!;
-        return Path.Combine(dir.FullName, "src", "Xm4Control.App", "Web", "index.html");
+        return Path.Combine(dir.FullName, "src", "Xm4Control.App", "Web", file);
     }
 }

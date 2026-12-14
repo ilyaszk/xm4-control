@@ -47,7 +47,8 @@ public static class HandsFreeProfile
                 case BluetoothNative.ErrorAccessDenied:
                     throw new UnauthorizedAccessException(Lang.T(
                         "Droits administrateur requis pour changer le profil mains libres.",
-                        "Administrator rights are required to change the hands-free profile."));
+                        "Administrator rights are required to change the hands-free profile.",
+                        "É preciso ter direitos de administrador para mudar o perfil mãos livres."));
                 default:
                     // Pour HSP, "service inexistant" est normal (le XM4 n'expose que HFP).
                     if (service == Headset) continue;

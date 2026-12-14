@@ -55,7 +55,7 @@ ligado. No Windows 11, ícones novos ficam na área oculta (seta `^`): para mant
 ```text
 xm4 status                 status do fone
 xm4 nc                     cancelamento de ruído
-xm4 ambient [1-20] [voice] som ambiente (nível, foco na voz)
+xm4 ambient [1-20] [voz]   som ambiente (nível, foco na voz)
 xm4 wind | off             redução do vento / desligado
 xm4 eq BassBoost           predefinição do equalizador
 xm4 dsee|s2c|pause|autooff|touch|voice on|off

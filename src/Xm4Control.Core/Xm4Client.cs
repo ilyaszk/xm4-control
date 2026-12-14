@@ -60,7 +60,8 @@ public sealed class Xm4Client(PairedDevice device) : IDisposable
         if (State.ProtocolVersion != 1)
             throw new NotSupportedException(Lang.T(
                 "Ce casque utilise le protocole Sony v2, non pris en charge.",
-                "These headphones use Sony protocol v2, which isn't supported."));
+                "These headphones use Sony protocol v2, which isn't supported.",
+                "Este fone usa o protocolo Sony v2, que não é compatível."));
 
         foreach (var query in Commands.InitialQueries())
             await SendAsync(query, ct);
@@ -91,7 +92,8 @@ public sealed class Xm4Client(PairedDevice device) : IDisposable
             }
             throw new TimeoutException(Lang.T(
                 "Le casque n'a pas accusé réception de la commande.",
-                "The headphones didn't acknowledge the command."));
+                "The headphones didn't acknowledge the command.",
+                "O fone não confirmou o recebimento do comando."));
         }
         finally
         {

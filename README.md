@@ -155,9 +155,11 @@ tests/                protocol tests on captured frames, translation check of th
 tools/headset-render  Blender scripts: lightweight 3D model (Web/headset.glb) and fallback image (Web/headset.png)
 ```
 
-Every visible text exists in French and English, side by side. In C#: `T("Réduction de bruit", "Noise cancelling")`
-(`Lang` in `Xm4Control.Core`). In the web page, written in French: a `data-en` attribute for the text, and
-`data-en-aria-label` or `data-en-alt` for attributes; `WebPageTests` fails if one is missing.
+Every visible text exists in French, English and Brazilian Portuguese, side by side. In C#:
+`T("Réduction de bruit", "Noise cancelling", "Cancelamento de ruído")` (`Lang` in `Xm4Control.Core`): a missing
+language doesn't compile. In the web page, written in French: `data-en` and `data-pt` attributes for the text, and
+`data-en-aria-label`, `data-pt-alt`… for attributes; in `app.js`, `T(fr, en, pt)`. `WebPageTests` fails if a
+translation is missing.
 
 The 3D model and the image are rebuilt with Blender (`winget install BlenderFoundation.Blender`), from the glTF
 model downloaded from Sketchfab and unzipped into `docs/3d/src/` (not versioned):

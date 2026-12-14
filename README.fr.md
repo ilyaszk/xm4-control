@@ -151,9 +151,11 @@ tests/                tests du protocole sur des trames capturées, vérificatio
 tools/headset-render  scripts Blender : modèle 3D allégé (Web/headset.glb) et image de secours (Web/headset.png)
 ```
 
-Chaque texte visible existe en français et en anglais, côte à côte. En C# : `T("Réduction de bruit", "Noise cancelling")`
-(`Lang` dans `Xm4Control.Core`). Dans la page web, écrite en français : un attribut `data-en` pour le texte, et
-`data-en-aria-label` ou `data-en-alt` pour les attributs ; `WebPageTests` échoue s'il en manque un.
+Chaque texte visible existe en français, en anglais et en portugais du Brésil, côte à côte. En C# :
+`T("Réduction de bruit", "Noise cancelling", "Cancelamento de ruído")` (`Lang` dans `Xm4Control.Core`) : une langue
+oubliée ne compile pas. Dans la page web, écrite en français : des attributs `data-en` et `data-pt` pour le texte,
+et `data-en-aria-label`, `data-pt-alt`… pour les attributs ; dans `app.js`, `T(fr, en, pt)`. `WebPageTests` échoue
+s'il manque une traduction.
 
 Le modèle 3D et l'image se recalculent avec Blender (`winget install BlenderFoundation.Blender`), à partir du
 modèle glTF téléchargé depuis Sketchfab et décompressé dans `docs/3d/src/` (non versionné) :

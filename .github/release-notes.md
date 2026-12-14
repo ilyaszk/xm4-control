@@ -1,4 +1,4 @@
-Control your **Sony WH-1000XM4** headphones from Windows 11, without the Sony mobile app: noise cancelling modes, equalizer, mic and every headset setting, right from the system tray. In English and French.
+Control your **Sony WH-1000XM4** headphones from Windows 11, without the Sony mobile app: noise cancelling modes, equalizer, mic and every headset setting, right from the system tray. In English, French and Brazilian Portuguese.
 
 <p>
   <img src="https://raw.githubusercontent.com/ilyaszk/xm4-control/{{tag}}/docs/flyout.png" alt="Tray flyout above the clock" height="300">
@@ -15,7 +15,7 @@ Control your **Sony WH-1000XM4** headphones from Windows 11, without the Sony mo
 - **Global shortcut `Ctrl + Alt + N`**: noise cancelling → ambient sound → off, from any app.
 - **Headphone settings**: NC Optimizer, Speak-to-Chat (sensitivity, timeout), DSEE Extreme, pause when taken off, automatic power off, touch panel, voice guidance.
 - **Low battery alert** at 20%, **start with Windows**.
-- **English and French**: follows the Windows display language, or pick one in the App page.
+- **English, French and Brazilian Portuguese**: follows the Windows display language, or pick one in the App page.
 - **Command line** `xm4` for scripts.
 
 ## Installation
@@ -80,4 +80,4 @@ Quit the app (right-click the icon > *Quit*), replace `Xm4Control.exe` with the 
 | `Xm4Control.exe` | The app (about 40 MB, self-contained) |
 | `xm4.exe` | The command line (about 38 MB, self-contained) |
 
-Windows 11, 64-bit. Independent project under the MIT license, not affiliated with Sony. [Version française du README](https://github.com/ilyaszk/xm4-control/blob/{{tag}}/README.fr.md).
+Windows 11, 64-bit. Independent project under the MIT license, not affiliated with Sony. README in [French](https://github.com/ilyaszk/xm4-control/blob/{{tag}}/README.fr.md) and [Brazilian Portuguese](https://github.com/ilyaszk/xm4-control/blob/{{tag}}/README.pt-BR.md).

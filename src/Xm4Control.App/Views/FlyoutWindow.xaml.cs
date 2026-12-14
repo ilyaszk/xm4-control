@@ -172,7 +172,7 @@ public sealed partial class FlyoutWindow : Window
     private string NoiseTile => T("Bruit", "Noise", "Ruído");
     private string AmbientTile => T("Ambiant", "Ambient", "Ambiente");
     private string WindTile => T("Vent", "Wind", "Vento");
-    private string OffTile => T("Aucun", "Off", "Desligado");
+    private string OffTile => T("Aucun", "Off", "Desativado");
     private string AmbientLevelText => T("Niveau du son ambiant", "Ambient sound level", "Nível do som ambiente");
     private string FocusOnVoiceText => T("Voix en avant", "Focus on voice", "Foco na voz");
     private string MicName => T("Micro du casque", "Headphones mic", "Microfone do fone");

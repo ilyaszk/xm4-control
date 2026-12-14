@@ -18,9 +18,11 @@ const nav = (navigator.language || 'en').toLowerCase();
 const lang = new URLSearchParams(location.search).get('lang')
   || (nav.startsWith('fr') ? 'fr' : nav.startsWith('pt') ? 'pt' : 'en');
 
-// Texte visible (comme Lang.T côté C#) : français, anglais, portugais brésilien.
-const T = (fr, en, pt) => (lang === 'fr' ? fr : lang === 'pt' ? (pt ?? en) : en);
-const percent = (n) => (lang === 'en' ? n + '%' : n + ' %');
+// Texte visible, écrit dans les trois langues côte à côte (comme Lang.T côté C#) : français, anglais, portugais
+// du Brésil. WebPageTests vérifie que chaque appel a ses trois versions.
+const T = (fr, en, pt) => (lang === 'fr' ? fr : lang === 'pt' ? pt : en);
+// Espace avant le signe en français seulement (« 80% » au Brésil).
+const percent = (n) => (lang === 'fr' ? n + ' %' : n + '%');
 
 // La page est écrite en français ; ?lang=en utilise data-en*, ?lang=pt utilise data-pt*.
 if (lang !== 'fr') {
