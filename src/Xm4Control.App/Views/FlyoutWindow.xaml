@@ -39,12 +39,14 @@
                         FontWeight="SemiBold"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         Text="{x:Bind DeviceCaps(ViewModel.DeviceName), Mode=OneWay}" />
-                    <TextBlock
-                        FontFamily="Segoe UI Variable Display"
-                        FontSize="23"
-                        FontWeight="Light"
-                        Text="{x:Bind ModeTitle(ViewModel.IsConnected, ViewModel.IsNoiseCancelling, ViewModel.IsAmbient, ViewModel.IsWindReduction, ViewModel.IsOff), Mode=OneWay}"
-                        TextTrimming="CharacterEllipsis" />
+                    <!-- Un titre trop long (« Cancelamento de ruído ») rétrécit au lieu d'être coupé. -->
+                    <Viewbox HorizontalAlignment="Left" StretchDirection="DownOnly">
+                        <TextBlock
+                            FontFamily="Segoe UI Variable Display"
+                            FontSize="23"
+                            FontWeight="Light"
+                            Text="{x:Bind ModeTitle(ViewModel.IsConnected, ViewModel.IsNoiseCancelling, ViewModel.IsAmbient, ViewModel.IsWindReduction, ViewModel.IsOff), Mode=OneWay}" />
+                    </Viewbox>
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <Ellipse
                             Width="7"
