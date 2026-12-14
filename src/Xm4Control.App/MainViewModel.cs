@@ -46,7 +46,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string DeviceName => _headset.Device?.Name ?? "WH-1000XM4";
     public string Summary => _headset.Summary;
     public string StatusText => IsConnected
-        ? string.Join(" · ", new[] { T("Connecté", "Connected"), State.Codec }.Where(s => s is not null))
+        ? string.Join(" · ", new[] { T("Connecté", "Connected", "Conectado"), State.Codec }.Where(s => s is not null))
         : _headset.StatusText;
     public string Error => _headset.Error ?? "";
     public bool HasError => _headset.Error is not null;
@@ -55,11 +55,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         ConnectionStatus.NoDevice => T(
             "Appairez-le dans Paramètres > Bluetooth et appareils.",
-            "Pair them in Settings > Bluetooth & devices."),
+            "Pair them in Settings > Bluetooth & devices.",
+            "Emparelhe em Configurações > Bluetooth e dispositivos."),
         ConnectionStatus.Connecting or ConnectionStatus.Searching => "",
         _ => T(
             "Allumez-le ou connectez-le à ce PC : l'appli s'y connecte toute seule.",
-            "Turn them on or connect them to this PC: the app connects on its own."),
+            "Turn them on or connect them to this PC: the app connects on its own.",
+            "Ligue-o ou conecte a este PC: o app conecta sozinho."),
     };
 
     public bool HasBattery => IsConnected && State.Battery.HasValue;
@@ -79,7 +81,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string Firmware => State.Firmware ?? "—";
     public string Codec => State.Codec ?? "—";
     public string BatteryDetail => State.Battery is { } b
-        ? Percent(b) + (State.Charging ? T(" (en charge)", " (charging)") : "")
+        ? Percent(b) + (State.Charging ? T(" (en charge)", " (charging)", " (carregando)") : "")
         : "—";
 
     // --- Son ambiant ---
@@ -134,7 +136,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         or NcOptimizerStatus.MeasuringPressure or NcOptimizerStatus.Analyzing;
     public string OptimizerStatus => Labels.Of(State.NcOptimizer);
     public bool HasOptimizerStatus => IsConnected && OptimizerStatus.Length > 0;
-    public string OptimizerButtonText => IsOptimizing ? T("Arrêter", "Stop") : T("Lancer", "Start");
+    public string OptimizerButtonText => IsOptimizing ? T("Arrêter", "Stop", "Parar") : T("Lancer", "Start", "Iniciar");
 
     public Task ToggleOptimizerAsync()
     {
@@ -169,7 +171,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }
     }
 
-    public string EqualizerLabel => State.EqPreset is { } p ? Labels.Of(p) : T("Égaliseur", "Equalizer");
+    public string EqualizerLabel => State.EqPreset is { } p ? Labels.Of(p) : T("Égaliseur", "Equalizer", "Equalizador");
 
     public IReadOnlyList<int> EqualizerBands
     {
@@ -339,9 +341,15 @@ public sealed class MainViewModel : INotifyPropertyChanged
     }
 
     /// <summary>Choix de la page Application, dans l'ordre de <see cref="LanguageLabels"/> (null : langue de Windows).</summary>
-    private static readonly string?[] LanguageCodes = [null, "fr", "en"];
+    private static readonly string?[] LanguageCodes = [null, "fr", "en", "pt"];
 
-    public IReadOnlyList<string> LanguageLabels => [T("Langue de Windows", "Windows language"), "Français", "English"];
+    public IReadOnlyList<string> LanguageLabels =>
+    [
+        T("Langue de Windows", "Windows language", "Idioma do Windows"),
+        "Français",
+        "English",
+        "Português (Brasil)",
+    ];
 
     public int LanguageIndex
     {

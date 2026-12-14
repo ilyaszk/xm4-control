@@ -2,7 +2,7 @@
 
 # XM4 Control
 
-**English** · [Français](README.fr.md)
+**English** · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md)
 
 Control your **Sony WH-1000XM4** headphones from Windows 11: noise cancelling, ambient sound, equalizer, battery
 level and every headset setting, right from the system tray, without the Sony mobile app. An unofficial desktop
@@ -24,7 +24,7 @@ alternative to Sony Headphones Connect (now Sound Connect), which only exists on
 - NC Optimizer, Speak-to-Chat (sensitivity, timeout), DSEE Extreme, pause when taken off, automatic power off,
   touch panel, voice guidance, wind noise reduction
 - Battery level in the tray icon, alert when it drops to 20%, start with Windows
-- **English and French**: follows the Windows display language, or pick one in the App page
+- **English, French and Brazilian Portuguese**: follows the Windows display language, or pick one in the App page
 - Native Windows 11 flyout in WinUI 3 (Acrylic, follows the system light/dark theme); main window in HTML/CSS
   rendered by WebView2 (dark theme, 3D headset)
 - `xm4` command-line tool for scripts
@@ -48,8 +48,8 @@ on. Windows 11 puts new icons in the hidden area (the `^` arrow): to keep this o
 - **Running the exe again** (Start menu, double-click) opens the main window of the app already running.
 - Closing the main window frees its memory; the app stays in the tray.
 - `Xm4Control.exe --log` writes the frames exchanged with the headphones to `%LOCALAPPDATA%\Xm4Control\trace.log`.
-- **Language**: the app follows the Windows display language (French if Windows is in French, English otherwise);
-  *App > Language* switches it right away.
+- **Language**: the app follows the Windows display language (French / Portuguese if Windows is in that
+  language, English otherwise); *App > Language* switches it right away.
 
 **Command line** (`xm4.exe`, also in the Releases; in the Windows display language):
 

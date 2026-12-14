@@ -3,29 +3,53 @@ using System.Globalization;
 namespace Xm4Control.Core;
 
 /// <summary>
-/// Langue des textes visibles : français si Windows est en français, anglais sinon ; l'appli peut imposer l'une
-/// ou l'autre. Chaque texte s'écrit dans les deux langues, côte à côte : <c>T("Bruit", "Noise")</c>.
+/// Langue des textes visibles : français, anglais ou portugais (Brésil).
+/// Sous Windows, suit la langue d'affichage (fr / pt / sinon en) ; l'appli peut imposer l'une d'elles.
+/// Chaque texte s'écrit côte à côte : <c>T("Bruit", "Noise", "Ruído")</c>.
 /// </summary>
 public static class Lang
 {
-    public static bool IsFrench { get; private set; } = SystemIsFrench;
+    public static string Code { get; private set; } = DetectSystem();
+
+    public static bool IsFrench => Code == "fr";
+
+    public static bool IsPortuguese => Code == "pt";
 
     public static bool SystemIsFrench => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr";
 
-    /// <summary>Langue en cours : "fr" ou "en".</summary>
-    public static string Code => IsFrench ? "fr" : "en";
+    public static bool SystemIsPortuguese => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pt";
 
-    /// <summary>Impose "fr" ou "en" ; null (ou tout autre code) suit la langue de Windows.</summary>
-    public static void Set(string? code) => IsFrench = code switch
+    /// <summary>Impose "fr", "en" ou "pt" ; null (ou tout autre code) suit la langue de Windows.</summary>
+    public static void Set(string? code) => Code = code switch
     {
-        "fr" => true,
-        "en" => false,
-        _ => SystemIsFrench,
+        "fr" => "fr",
+        "en" => "en",
+        "pt" => "pt",
+        _ => DetectSystem(),
     };
 
-    /// <summary>Texte visible dans la langue en cours.</summary>
-    public static string T(string french, string english) => IsFrench ? french : english;
+    private static string DetectSystem()
+    {
+        var two = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        return two switch
+        {
+            "fr" => "fr",
+            "pt" => "pt",
+            _ => "en",
+        };
+    }
 
-    /// <summary>Pourcentage, avec une espace avant le signe en français seulement.</summary>
-    public static string Percent(int value) => IsFrench ? $"{value} %" : $"{value}%";
+    /// <summary>Texte visible dans la langue en cours (français, anglais, portugais brésilien).</summary>
+    public static string T(string french, string english, string portuguese) => Code switch
+    {
+        "fr" => french,
+        "pt" => portuguese,
+        _ => english,
+    };
+
+    /// <summary>Compatibilité bi-langue : en portugais, reprend l'anglais si la 3ᵉ forme n'est pas fournie.</summary>
+    public static string T(string french, string english) => T(french, english, english);
+
+    /// <summary>Pourcentage : espace avant le signe en français et en portugais.</summary>
+    public static string Percent(int value) => Code is "fr" or "pt" ? $"{value} %" : $"{value}%";
 }

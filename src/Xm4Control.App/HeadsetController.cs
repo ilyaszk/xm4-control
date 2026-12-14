@@ -61,15 +61,15 @@ internal sealed class HeadsetController : IDisposable
 
     public string StatusText => Status switch
     {
-        ConnectionStatus.Searching => T("Recherche du casque…", "Looking for the headphones…"),
-        ConnectionStatus.NoDevice => T("Aucun WH-1000XM4 appairé à ce PC", "No WH-1000XM4 paired with this PC"),
-        ConnectionStatus.NotConnected => T("Casque non connecté", "Headphones not connected"),
-        ConnectionStatus.Connecting => T("Connexion…", "Connecting…"),
+        ConnectionStatus.Searching => T("Recherche du casque…", "Looking for the headphones…", "Procurando o fone…"),
+        ConnectionStatus.NoDevice => T("Aucun WH-1000XM4 appairé à ce PC", "No WH-1000XM4 paired with this PC", "Nenhum WH-1000XM4 emparelhado neste PC"),
+        ConnectionStatus.NotConnected => T("Casque non connecté", "Headphones not connected", "Fone não conectado"),
+        ConnectionStatus.Connecting => T("Connexion…", "Connecting…", "Conectando…"),
         _ => string.Join(" · ", new[]
         {
-            T("Connecté", "Connected"),
+            T("Connecté", "Connected", "Conectado"),
             State.Battery is { } b
-                ? T("batterie ", "battery ") + Percent(b) + (State.Charging ? T(" (en charge)", " (charging)") : "")
+                ? T("batterie ", "battery ", "bateria ") + Percent(b) + (State.Charging ? T(" (en charge)", " (charging)", " (carregando)") : "")
                 : null,
             State.Codec,
             State.Firmware is { } fw ? $"firmware {fw}" : null,
@@ -84,7 +84,7 @@ internal sealed class HeadsetController : IDisposable
             State.Ambient is { } a ? Labels.Of(a.Mode) : null,
             State.Battery is { } b ? Percent(b) : null,
         }.Where(s => s is not null))
-        : T("WH-1000XM4 : ", "WH-1000XM4: ") + char.ToLowerInvariant(StatusText[0]) + StatusText[1..];
+        : T("WH-1000XM4 : ", "WH-1000XM4: ", "WH-1000XM4: ") + char.ToLowerInvariant(StatusText[0]) + StatusText[1..];
 
     public Task SetAmbientModeAsync(AmbientMode mode) =>
         RunAsync(c => c.SetAmbientAsync(new AmbientSettings(mode, _settings.AmbientLevel, _settings.FocusOnVoice)));
@@ -134,7 +134,7 @@ internal sealed class HeadsetController : IDisposable
         }
         catch (Exception ex)
         {
-            Error = T($"Micro : {ex.Message}", $"Mic: {ex.Message}");
+            Error = T($"Micro : {ex.Message}", $"Mic: {ex.Message}", $"Microfone: {ex.Message}");
         }
         await RefreshMicAsync();
     }
@@ -199,7 +199,7 @@ internal sealed class HeadsetController : IDisposable
         {
             client.Dispose();
             _nextConnectAttempt = DateTime.UtcNow + RetryDelay;
-            Error = T($"Connexion impossible : {ex.Message}", $"Can't connect: {ex.Message}");
+            Error = T($"Connexion impossible : {ex.Message}", $"Can't connect: {ex.Message}", $"Não foi possível conectar: {ex.Message}");
             SetStatus(ConnectionStatus.NotConnected);
             return;
         }
@@ -250,7 +250,7 @@ internal sealed class HeadsetController : IDisposable
         catch (Exception ex)
         {
             MicEnabled = null;
-            Error = T($"Micro : {ex.Message}", $"Mic: {ex.Message}");
+            Error = T($"Micro : {ex.Message}", $"Mic: {ex.Message}", $"Microfone: {ex.Message}");
         }
         Raise();
     }

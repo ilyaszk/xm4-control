@@ -13,22 +13,23 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 // --- Langue ---
 
-// L'appli passe la langue dans l'adresse (?lang=fr|en) ; dans un navigateur, celle du navigateur.
-const lang = new URLSearchParams(location.search).get('lang') || (navigator.language.startsWith('fr') ? 'fr' : 'en');
-const french = lang === 'fr';
+// L'appli passe la langue dans l'adresse (?lang=fr|en|pt) ; dans un navigateur, celle du navigateur.
+const nav = (navigator.language || 'en').toLowerCase();
+const lang = new URLSearchParams(location.search).get('lang')
+  || (nav.startsWith('fr') ? 'fr' : nav.startsWith('pt') ? 'pt' : 'en');
 
-// Texte visible, écrit dans les deux langues côte à côte (comme Lang.T côté C#).
-const T = (fr, en) => (french ? fr : en);
-const percent = (n) => (french ? n + ' %' : n + '%');
+// Texte visible (comme Lang.T côté C#) : français, anglais, portugais brésilien.
+const T = (fr, en, pt) => (lang === 'fr' ? fr : lang === 'pt' ? (pt ?? en) : en);
+const percent = (n) => (lang === 'en' ? n + '%' : n + ' %');
 
-// La page est écrite en français : en anglais, chaque élément prend son texte de data-en et ses attributs de
-// data-en-<attribut> (data-en-aria-label, data-en-alt).
-if (!french) {
-  document.documentElement.lang = 'en';
+// La page est écrite en français ; ?lang=en utilise data-en*, ?lang=pt utilise data-pt*.
+if (lang !== 'fr') {
+  const prefix = lang === 'pt' ? 'data-pt' : 'data-en';
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
   for (const e of $$('*')) {
     for (const a of [...e.attributes]) {
-      if (a.name === 'data-en') e.textContent = a.value;
-      else if (a.name.startsWith('data-en-')) e.setAttribute(a.name.slice('data-en-'.length), a.value);
+      if (a.name === prefix) e.textContent = a.value;
+      else if (a.name.startsWith(prefix + '-')) e.setAttribute(a.name.slice(prefix.length + 1), a.value);
     }
   }
 }
@@ -92,23 +93,23 @@ function paintDial(level, active) {
 
 const MODES = {
   nc: {
-    title: T('Réduction de bruit', 'Noise cancelling'),
-    hint: T('Isolation maximale : le monde extérieur se tait.', 'Maximum isolation: the outside world goes quiet.'),
+    title: T('Réduction de bruit', 'Noise cancelling', 'Cancelamento de ruído'),
+    hint: T('Isolation maximale : le monde extérieur se tait.', 'Maximum isolation: the outside world goes quiet.', 'Isolamento máximo: o mundo externo fica quieto.'),
     tint: '#8ec5ff',
   },
   ambient: {
-    title: T('Son ambiant', 'Ambient sound'),
-    hint: T('Vous entendez ce qui se passe autour de vous.', "You hear what's going on around you."),
+    title: T('Son ambiant', 'Ambient sound', 'Som ambiente'),
+    hint: T('Vous entendez ce qui se passe autour de vous.', "You hear what's going on around you.", 'Você ouve o que acontece ao seu redor.'),
     tint: '#f2c27b',
   },
   wind: {
-    title: T('Réduction du vent', 'Wind noise reduction'),
-    hint: T('Coupe le souffle du vent, en extérieur.', 'Cuts out wind noise outdoors.'),
+    title: T('Réduction du vent', 'Wind noise reduction', 'Redução do vento'),
+    hint: T('Coupe le souffle du vent, en extérieur.', 'Cuts out wind noise outdoors.', 'Corta o barulho do vento ao ar livre.'),
     tint: '#7fd8c8',
   },
   off: {
-    title: T('Désactivé', 'Off'),
-    hint: T('Son naturel, sans traitement.', 'Natural sound, no processing.'),
+    title: T('Désactivé', 'Off', 'Desativado'),
+    hint: T('Son naturel, sans traitement.', 'Natural sound, no processing.', 'Som natural, sem processamento.'),
     tint: '#a3acb8',
   },
 };
@@ -165,7 +166,7 @@ function render(s) {
   // Batterie.
   const hasBattery = s.battery !== null;
   for (const el of $$('[data-show="battery"]')) el.hidden = !hasBattery;
-  const batteryText = hasBattery ? percent(s.battery) + (s.charging ? T(' · en charge', ' · charging') : '') : '—';
+  const batteryText = hasBattery ? percent(s.battery) + (s.charging ? T(' · en charge', ' · charging', ' · carregando') : '') : '—';
   if (hasBattery) {
     $('#battery-fill').style.width = s.battery + '%';
     $('#battery-text').textContent = batteryText;
@@ -179,7 +180,7 @@ function render(s) {
 
   const ambient = s.mode === 'ambient';
   const mode = MODES[s.mode];
-  $('#mode-title').textContent = mode ? mode.title : s.connected ? '—' : T('Casque déconnecté', 'Headphones disconnected');
+  $('#mode-title').textContent = mode ? mode.title : s.connected ? '—' : T('Casque déconnecté', 'Headphones disconnected', 'Fone desconectado');
   $('#mode-hint').textContent = mode ? mode.hint : s.disconnectedHint;
   window.headsetTint = mode ? mode.tint : '#a3acb8';
   if (window.setHeadsetTint) window.setHeadsetTint(window.headsetTint);
@@ -188,7 +189,7 @@ function render(s) {
   $('#ambient-card').classList.toggle('disabled', !ambient);
   $('#ambient-down').disabled = !ambient || s.ambientLevel <= 1;
   $('#ambient-up').disabled = !ambient || s.ambientLevel >= 20;
-  $('#dial-state').textContent = ambient ? T('actif', 'active') : T('inactif', 'inactive');
+  $('#dial-state').textContent = ambient ? T('actif', 'active', 'ativo') : T('inactif', 'inactive', 'inativo');
 
   for (const r of $$('[data-range]')) {
     if (document.activeElement !== r) r.value = s[r.dataset.range];
@@ -217,11 +218,12 @@ function render(s) {
   $('#s2c-config').hidden = s.speakToChat !== true;
 
   const opt = $('#optimizer-btn');
-  opt.textContent = s.optimizing ? T('Arrêter', 'Stop') : T('Lancer', 'Start');
+  opt.textContent = s.optimizing ? T('Arrêter', 'Stop', 'Parar') : T('Lancer', 'Start', 'Iniciar');
   opt.disabled = !s.connected;
 
-  $('#mic-hint').textContent = s.mic === null ? T('Indisponible', 'Unavailable')
-    : s.mic ? T('Profil mains libres actif', 'Hands-free profile on') : T('Stéréo haute qualité, micro coupé', 'High-quality stereo, mic off');
+  $('#mic-hint').textContent = s.mic === null ? T('Indisponible', 'Unavailable', 'Indisponível')
+    : s.mic ? T('Profil mains libres actif', 'Hands-free profile on', 'Perfil mãos livres ativo')
+      : T('Stéréo haute qualité, micro coupé', 'High-quality stereo, mic off', 'Estéreo de alta qualidade, mic desligado');
   $('#home-preset').textContent = s.presets[s.presetIndex] || '—';
   $('#power-off').disabled = !s.connected;
 
@@ -391,25 +393,25 @@ if (host) {
 } else {
   // Aperçu hors de l'appli (navigateur) : état d'exemple, les commandes ne modifient que cet état local.
   const s = {
-    connected: true, deviceName: 'WH-1000XM4', statusText: T('Connecté · AAC', 'Connected · AAC'), disconnectedHint: '', error: '',
+    connected: true, deviceName: 'WH-1000XM4', statusText: T('Connecté · AAC', 'Connected · AAC', 'Conectado · AAC'), disconnectedHint: '', error: '',
     battery: 80, charging: false, codec: 'AAC', firmware: '—', mode: 'nc', ambientLevel: 12, focusOnVoice: false,
     optimizing: false, optimizerStatus: '', mic: true,
-    presets: [T('Désactivé', 'Off'), 'Bright', 'Excited', 'Mellow', 'Relaxed', 'Vocal', 'Treble Boost', 'Bass Boost', 'Speech',
-      T('Manuel', 'Manual'), T('Personnalisé 1', 'Custom 1'), T('Personnalisé 2', 'Custom 2')],
-    presetIndex: 7, bands: [6, 2, -1, 0, 1, 2], bandLabels: ['Clear Bass', '400', '1k', T('2,5k', '2.5k'), T('6,3k', '6.3k'), '16k'],
+    presets: [T('Désactivé', 'Off', 'Desativado'), 'Bright', 'Excited', 'Mellow', 'Relaxed', 'Vocal', 'Treble Boost', 'Bass Boost', 'Speech',
+      T('Manuel', 'Manual', 'Manual'), T('Personnalisé 1', 'Custom 1', 'Personalizado 1'), T('Personnalisé 2', 'Custom 2', 'Personalizado 2')],
+    presetIndex: 7, bands: [6, 2, -1, 0, 1, 2], bandLabels: ['Clear Bass', '400', '1k', T('2,5k', '2.5k', '2,5k'), T('6,3k', '6.3k', '6,3k'), '16k'],
     dsee: false, speakToChat: true, speakToChatConfig: true, sensitivityIndex: 0,
-    sensitivities: [T('Automatique', 'Auto'), T('Élevée', 'High'), T('Faible', 'Low')],
-    timeouts: [T('Court', 'Short'), 'Standard', 'Long', T('Jamais', 'Never')], timeoutIndex: 1, speakToChatVoiceFocus: false,
+    sensitivities: [T('Automatique', 'Auto', 'Automática'), T('Élevée', 'High', 'Alta'), T('Faible', 'Low', 'Baixa')],
+    timeouts: [T('Court', 'Short', 'Curto'), 'Standard', 'Long', T('Jamais', 'Never', 'Nunca')], timeoutIndex: 1, speakToChatVoiceFocus: false,
     pauseWhenTakenOff: true, autoPowerOff: true, touchSensor: true, voiceGuidance: false,
     startWithWindows: true, hotkeyEnabled: true, hotkeyError: '', lowBatteryAlert: true,
-    languages: [T('Langue de Windows', 'Windows language'), 'Français', 'English'],
-    languageIndex: { fr: 1, en: 2 }[new URLSearchParams(location.search).get('lang')] || 0,
-    version: T('aperçu', 'preview'), page: null,
+    languages: [T('Langue de Windows', 'Windows language', 'Idioma do Windows'), 'Français', 'English', 'Português (Brasil)'],
+    languageIndex: { fr: 1, en: 2, pt: 3 }[new URLSearchParams(location.search).get('lang')] || 0,
+    version: T('aperçu', 'preview', 'prévia'), page: null,
   };
   const keys = { ambientLevel: 'ambientLevel', preset: 'presetIndex', sensitivity: 'sensitivityIndex', timeout: 'timeoutIndex', hotkey: 'hotkeyEnabled' };
   preview = (cmd, value) => {
     if (cmd === 'language') {
-      location.search = ['', '?lang=fr', '?lang=en'][value];
+      location.search = ['', '?lang=fr', '?lang=en', '?lang=pt'][value];
       return;
     }
     if (cmd === 'mode') s.mode = value;
